@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>布谷音盒 BuguBox — 7 键音阶小游戏的独立跟弹悬浮层与谱面工具</title>
+  <meta name="description" content="布谷音盒（BuguBox）是面向 7 键音阶小游戏的独立外部悬浮层与谱面工具：内置曲库、编谱器、多键折叠谱、布谷接盘 / 布谷传说 / 布谷御环等独立玩法、判定矩形可视化与曲终评分。">
+  <link rel="icon" href="assets/img/app.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/img/app.ico" alt="">布谷音盒 <small>BuguBox</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html" class="is-active">首页</a>
+      <a href="features.html">功能</a>
+      <a href="gameplay.html">玩法</a>
+      <a href="download.html">下载与文档</a>
+      <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载 v0.9.1</a>
+      <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html" class="is-active">首页</a>
+    <a href="features.html">功能</a>
+    <a href="gameplay.html">玩法</a>
+    <a href="download.html">下载与文档</a>
+    <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">v0.9.1 · Windows x64 · 免安装</span>
+        <h1>让谱面<em>看得见</em><br>也跟得上</h1>
+        <p class="hero-lead">布谷音盒（BuguBox）是面向 7 键音阶小游戏的独立外部悬浮层与谱面工具：把 <code>.xbgd</code> 文本谱以下落音符提前提示出来，跟着掉下来的圆圈按时按键；同时内置曲库、编谱器，以及多键折叠谱、布谷快跑、布谷接盘、布谷传说、布谷御环五种玩法。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="download.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            下载 Windows 版
+          </a>
+          <a class="btn btn-ghost btn-lg" href="gameplay.html">看看五种玩法</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>透明叠加 · 点击穿透</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>GPU 渲染 · 自动回退 GDI+</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>源代码 MIT 许可</span>
+        </div>
+      </div>
+      <div class="hero-art reveal">
+        <svg viewBox="0 0 520 440" role="img" aria-label="7 键跟弹层对齐示意：圆形按键与按编号配色的下落音符">
+          <defs>
+            <linearGradient id="hbg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f6ff"/>
+            </linearGradient>
+            <linearGradient id="hline" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3b6ef6" stop-opacity="0.25"/><stop offset="0.5" stop-color="#3b6ef6"/><stop offset="1" stop-color="#3b6ef6" stop-opacity="0.25"/>
+            </linearGradient>
+            <!-- 音符区遮罩：音符越过轨道区上沿时被裁掉，形成从顶部进入的遮罩效果 -->
+            <clipPath id="hclip"><rect x="18" y="52" width="484" height="372" rx="14"/></clipPath>
+          </defs>
+          <rect x="0" y="0" width="520" height="440" rx="18" fill="#eef3fc"/>
+          <rect x="18" y="16" width="484" height="408" rx="14" fill="url(#hbg)" stroke="#dbe4f5"/>
+          <text x="38" y="42" font-size="12" fill="#75819a" font-family="inherit">7 键跟弹层</text>
+          <text x="482" y="42" font-size="12" fill="#75819a" text-anchor="end" font-family="inherit">按键编号配色 · 音符落在轨间</text>
+          <!-- 轨道分隔线（画在轨与轨之间） -->
+          <g stroke="#e6edf9" stroke-width="1.4">
+            <path d="M100 62V350M164 62V350M228 62V350M292 62V350M356 62V350M420 62V350"/>
+          </g>
+          <!-- 下落音符：颜色 = 按键编号，居中在线与线之间；1 轨不放音符；顶部按轨道区裁剪 -->
+          <g font-family="inherit" font-weight="700" text-anchor="middle" clip-path="url(#hclip)">
+            <g class="anim-hero-fall" style="--fall:232px;animation-duration:2.3s;animation-delay:-0.4s">
+              <circle cx="132" cy="118" r="21" fill="#34b27b" opacity="0.16"/>
+              <circle cx="132" cy="118" r="17" fill="#34b27b" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="132" y="123" font-size="15" fill="#ffffff">2</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:155px;animation-duration:1.6s;animation-delay:-0.7s">
+              <circle cx="196" cy="195" r="21" fill="#e8a33d" opacity="0.16"/>
+              <circle cx="196" cy="195" r="17" fill="#e8a33d" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="196" y="200" font-size="15" fill="#ffffff">3</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:257px;animation-duration:2.6s;animation-delay:-1.1s">
+              <circle cx="260" cy="93" r="21" fill="#e2604f" opacity="0.16"/>
+              <circle cx="260" cy="93" r="17" fill="#e2604f" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="260" y="98" font-size="15" fill="#ffffff">4</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:191px;animation-duration:1.9s;animation-delay:-0.9s">
+              <circle cx="324" cy="159" r="21" fill="#8e6be0" opacity="0.16"/>
+              <circle cx="324" cy="159" r="17" fill="#8e6be0" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="324" y="164" font-size="15" fill="#ffffff">5</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:111px;animation-duration:1.2s;animation-delay:-0.5s">
+              <circle cx="388" cy="239" r="21" fill="#2fa8c7" opacity="0.16"/>
+              <circle cx="388" cy="239" r="17" fill="#2fa8c7" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="388" y="244" font-size="15" fill="#ffffff">6</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:290px;animation-duration:2.9s;animation-delay:-1.4s">
+              <circle cx="452" cy="60" r="21" fill="#d2548c" opacity="0.16"/>
+              <circle cx="452" cy="60" r="17" fill="#d2548c" stroke="#ffffff" stroke-width="2.5"/>
+              <text x="452" y="65" font-size="15" fill="#ffffff">7</text>
+            </g>
+            <g class="anim-hero-fall" style="--fall:30px;animation-duration:1.8s;animation-delay:-0.5s">
+              <rect x="303" y="246" width="42" height="78" rx="21" fill="#8e6be0" opacity="0.16"/>
+              <rect x="307" y="250" width="34" height="70" rx="17" fill="#8e6be0" stroke="#ffffff" stroke-width="2"/>
+              <text x="324" y="290" font-size="14" fill="#ffffff">5</text>
+            </g>
+          </g>
+          <!-- 判定线 -->
+          <rect x="36" y="344" width="448" height="12" fill="#e3ecff" opacity="0.9" rx="6"/>
+          <path d="M36 350H484" stroke="url(#hline)" stroke-width="3"/>
+          <!-- 底部圆形按键：数字 + 唱名 + 键位 -->
+          <g font-family="inherit" text-anchor="middle">
+          <circle cx="68" cy="350" r="23" fill="#ffffff" stroke="#4c7df0" stroke-width="2.4"/>
+          <text x="68" y="348" font-size="13" font-weight="700" fill="#3b62d6">1</text>
+          <text x="68" y="361" font-size="8.5" fill="#75819a">do</text>
+          <text x="68" y="394" font-size="12" font-weight="700" fill="#3f4a60">A</text>
+          <circle cx="132" cy="350" r="23" fill="#ffffff" stroke="#34b27b" stroke-width="2.4"/>
+          <text x="132" y="348" font-size="13" font-weight="700" fill="#23895e">2</text>
+          <text x="132" y="361" font-size="8.5" fill="#75819a">re</text>
+          <text x="132" y="394" font-size="12" font-weight="700" fill="#3f4a60">S</text>
+          <circle cx="196" cy="350" r="23" fill="#ffffff" stroke="#e8a33d" stroke-width="2.4"/>
+          <text x="196" y="348" font-size="13" font-weight="700" fill="#b7791f">3</text>
+          <text x="196" y="361" font-size="8.5" fill="#75819a">mi</text>
+          <text x="196" y="394" font-size="12" font-weight="700" fill="#3f4a60">D</text>
+          <circle cx="260" cy="350" r="23" fill="#ffffff" stroke="#e2604f" stroke-width="2.4"/>
+          <text x="260" y="348" font-size="13" font-weight="700" fill="#c2463b">4</text>
+          <text x="260" y="361" font-size="8.5" fill="#75819a">fa</text>
+          <text x="260" y="394" font-size="12" font-weight="700" fill="#3f4a60">F</text>
+          <circle cx="324" cy="350" r="28" fill="none" stroke="#8e6be0" stroke-width="3" opacity="0.22"/>
+          <circle cx="324" cy="350" r="23" fill="#f2f6ff" stroke="#8e6be0" stroke-width="2.4"/>
+          <text x="324" y="348" font-size="13" font-weight="700" fill="#6b4fc4">5</text>
+          <text x="324" y="361" font-size="8.5" fill="#75819a">sol</text>
+          <text x="324" y="394" font-size="12" font-weight="700" fill="#3f4a60">J</text>
+          <circle cx="388" cy="350" r="23" fill="#ffffff" stroke="#2fa8c7" stroke-width="2.4"/>
+          <text x="388" y="348" font-size="13" font-weight="700" fill="#1d7f99">6</text>
+          <text x="388" y="361" font-size="8.5" fill="#75819a">la</text>
+          <text x="388" y="394" font-size="12" font-weight="700" fill="#3f4a60">K</text>
+          <circle cx="452" cy="350" r="23" fill="#ffffff" stroke="#d2548c" stroke-width="2.4"/>
+          <text x="452" y="348" font-size="13" font-weight="700" fill="#ad3f74">7</text>
+          <text x="452" y="361" font-size="8.5" fill="#75819a">ti</text>
+          <text x="452" y="394" font-size="12" font-weight="700" fill="#3f4a60">L</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能概览 -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="kicker">Features</span>
+        <h2>从看谱、编谱到跟弹，一套工具闭环</h2>
+        <p>单目录免安装的 Windows 桌面程序，不修改游戏文件，也不读写游戏内存。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <h3>内置曲库</h3>
+          <p>随包 7 首内置谱面，扫描 <code>charts\*.xbgd</code> 显示评分；支持拼音搜索、分类筛选，导入 <code>.xbgd</code> / <code>.mid</code> / <code>.midi</code> / <code>.json</code>。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+          <h3>编谱器</h3>
+          <p>事件表直接改起始、键位、间隔与时值；行内改标题 / BPM / 步进；可切音色（竖笛 / 吉他）与难度 0–5；撤销重做、量化、按键记录与整曲下落预览。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>跟弹悬浮层</h3>
+          <p>自动识别游戏窗口与键帽位置，透明叠加、点击穿透；默认 GPU 渲染并在设备不可用时回退 GDI+；未对齐也能独立打谱发声。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 20V10M15 20V10"/></svg></span>
+          <h3>判定矩形可视化</h3>
+          <p>所有玩法支持半透明判定窗口：提前侧与迟到侧三色带，迟到侧含 MISS 段；在「设置 → 高级 → 显示判定窗口」一键开关，默认关闭。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></span>
+          <h3>曲终评分</h3>
+          <p>一局结束按判定统计结算 ACC 与金 / 银 S、A、B、C 评级，只升不降，写入 <code>ratings.txt</code> 并刷新曲库图标。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
+          <h3>导入导出与更新</h3>
+          <p>曲库详情卡可一键转为 MIDI 或 bugu-tunes 兼容 JSON；启动后台检查 GitHub Releases 新版本，状态卡可手动复查。</p>
+        </article>
+      </div>
+      <div style="margin-top:28px;text-align:center" class="reveal">
+        <a class="btn btn-ghost" href="features.html">查看完整功能说明
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 玩法一览 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Gameplay</span>
+        <h2>一套谱面，五种玩法</h2>
+        <p>不是简单的换皮：多键折叠谱、布谷快跑、布谷接盘、布谷传说与布谷御环各自拥有完整判定与表现，并可在编谱器里互相复制转换、也能一键还原普通谱。</p>
+      </div>
+      <div class="play-grid">
+        <article class="play-card accent-brand reveal">
+          <div class="play-art">
+            <svg viewBox="0 0 300 150" role="img" aria-label="多键折叠谱示意：4 键折叠谱场地与按编号配色的下落音符">
+              <defs>
+                <!-- 顶部遮罩：越过场地上沿的音符被截去 -->
+                <clipPath id="foldstage"><rect x="12" y="8" width="276" height="134" rx="12"/></clipPath>
+              </defs>
+              <rect x="12" y="8" width="276" height="134" rx="12" fill="#ffffff" stroke="#d9e3fb"/>
+              <!-- 七条轨道分隔线（4 键折叠谱只保留 D / F / J / K 轨上的音符） -->
+              <path d="M50 26V102M90 26V102M130 26V102M170 26V102M210 26V102M250 26V102" stroke="#e6ecfa" stroke-width="1.5"/>
+              <!-- A / S / L 轨道灰色半透明遮罩（4 键折叠谱不使用的轨道，覆盖到按键上方） -->
+              <g clip-path="url(#foldstage)" fill="#7c8698" opacity="0.18">
+                <rect x="12" y="8" width="78" height="101"/>
+                <rect x="250" y="8" width="38" height="101"/>
+              </g>
+              <g font-family="inherit" font-size="7.5" fill="#75819a">
+                <text x="22" y="21" font-weight="600">4 键折叠谱</text>
+                <text x="252" y="21" text-anchor="end">按键编号即原始音级</text>
+              </g>
+              <!-- 下落音符：编号配色 + 光晕 + 白描边 -->
+              <g clip-path="url(#foldstage)" font-family="inherit" font-weight="700" text-anchor="middle">
+                <circle cx="150" cy="34" r="14" fill="#e2604f" opacity="0.16"/>
+                <circle cx="150" cy="34" r="11" fill="#e2604f" stroke="#ffffff" stroke-width="2"/>
+                <text x="150" y="37.3" font-size="9.5" fill="#ffffff">4</text>
+                <circle cx="190" cy="46" r="14" fill="#8e6be0" opacity="0.16"/>
+                <circle cx="190" cy="46" r="11" fill="#8e6be0" stroke="#ffffff" stroke-width="2"/>
+                <text x="190" y="49.3" font-size="9.5" fill="#ffffff">5</text>
+                <circle cx="110" cy="82" r="14" fill="#e8a33d" opacity="0.16"/>
+                <circle cx="110" cy="82" r="11" fill="#e8a33d" stroke="#ffffff" stroke-width="2"/>
+                <text x="110" y="85.3" font-size="9.5" fill="#ffffff">3</text>
+                <circle cx="230" cy="84" r="14" fill="#2fa8c7" opacity="0.16"/>
+                <circle cx="230" cy="84" r="11" fill="#2fa8c7" stroke="#ffffff" stroke-width="2"/>
+                <text x="230" y="87.3" font-size="9.5" fill="#ffffff">6</text>
+                <!-- 5 号长音条 -->
+                <rect x="176" y="75" width="28" height="32" rx="14" fill="#8e6be0" opacity="0.16"/>
+                <rect x="179" y="78" width="22" height="26" rx="11" fill="#8e6be0" stroke="#ffffff" stroke-width="2"/>
+                <text x="190" y="93.6" font-size="9.5" fill="#ffffff">5</text>
+              </g>
+              <!-- 底部 7 个圆形按键：编号 + 唱名 + 键位 -->
+              <g font-family="inherit" text-anchor="middle">
+                <circle cx="30" cy="120" r="11" fill="#ffffff" stroke="#4c7df0" stroke-width="2"/>
+                <text x="30" y="118.2" font-size="8" font-weight="700" fill="#2448b8">1</text>
+                <text x="30" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">do</text>
+                <text x="30" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">A</text>
+                <circle cx="70" cy="120" r="11" fill="#ffffff" stroke="#34b27b" stroke-width="2"/>
+                <text x="70" y="118.2" font-size="8" font-weight="700" fill="#1e7a55">2</text>
+                <text x="70" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">re</text>
+                <text x="70" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">S</text>
+                <circle cx="110" cy="120" r="11" fill="#ffffff" stroke="#e8a33d" stroke-width="2"/>
+                <text x="110" y="118.2" font-size="8" font-weight="700" fill="#a86c14">3</text>
+                <text x="110" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">mi</text>
+                <text x="110" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">D</text>
+                <circle cx="150" cy="120" r="11" fill="#ffffff" stroke="#e2604f" stroke-width="2"/>
+                <text x="150" y="118.2" font-size="8" font-weight="700" fill="#c2463b">4</text>
+                <text x="150" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">fa</text>
+                <text x="150" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">F</text>
+                <circle cx="190" cy="120" r="11" fill="#ffffff" stroke="#8e6be0" stroke-width="2"/>
+                <text x="190" y="118.2" font-size="8" font-weight="700" fill="#6b4fc4">5</text>
+                <text x="190" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">sol</text>
+                <text x="190" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">J</text>
+                <circle cx="230" cy="120" r="11" fill="#ffffff" stroke="#2fa8c7" stroke-width="2"/>
+                <text x="230" y="118.2" font-size="8" font-weight="700" fill="#17677d">6</text>
+                <text x="230" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">la</text>
+                <text x="230" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">K</text>
+                <circle cx="270" cy="120" r="11" fill="#ffffff" stroke="#d2548c" stroke-width="2"/>
+                <text x="270" y="118.2" font-size="8" font-weight="700" fill="#a33a6b">7</text>
+                <text x="270" y="124.8" font-size="4.6" font-weight="500" fill="#75819a">si</text>
+                <text x="270" y="139.5" font-size="6.5" font-weight="600" fill="#75819a">L</text>
+              </g>
+              <!-- A / S / L 按键区域灰色半透明遮罩（与上方轨道遮罩在按键上沿衔接） -->
+              <g clip-path="url(#foldstage)" fill="#7c8698" opacity="0.18">
+                <rect x="12" y="109" width="78" height="33"/>
+                <rect x="250" y="109" width="38" height="33"/>
+              </g>
+            </svg>
+          </div>
+          <h3>多键折叠谱</h3>
+          <p>把任意 7 键谱面折叠为 1–6 键，按单线按键频率自动排布显示轨（交互 / 楼梯 / 纵连 / 散键），按显示轨操作、按原始音级发声。</p>
+          <div class="play-tags">
+            <span class="tag tag-accent">1–6 键</span><span class="tag">两组多键映射</span><span class="tag">逐单位结算</span>
+          </div>
+          <a class="play-link" href="gameplay.html#fold">查看玩法细则
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="play-card accent-brand reveal">
+          <div class="play-art">
+            <svg viewBox="0 0 300 150" role="img" aria-label="布谷快跑示意：2 键横向双轨与按编号配色的下落音符">
+              <defs>
+                <!-- 音符遮罩：长条音符越过显示轨右沿时被截去 -->
+                <clipPath id="foldclip"><rect x="14" y="24" width="272" height="44" rx="11"/></clipPath>
+              </defs>
+              <rect x="14" y="24" width="272" height="44" rx="11" fill="#fff" stroke="#d9e3fb"/>
+              <rect x="14" y="82" width="272" height="44" rx="11" fill="#fff" stroke="#d9e3fb"/>
+              <path d="M14 76H286" stroke="#c7d5f5" stroke-width="2" stroke-dasharray="4 5"/>
+              <g font-family="inherit" text-anchor="middle">
+                <!-- 显示轨 1：4 号键（fa）+ 两个圆形音符 4 + 右侧被遮罩截去的长条 4 -->
+                <circle cx="44" cy="46" r="17" fill="#ffffff" stroke="#e2604f" stroke-width="2.2"/>
+                <text x="44" y="44.5" font-size="10.5" font-weight="700" fill="#c2463b">4</text>
+                <text x="44" y="54.5" font-size="7" font-weight="500" fill="#75819a">fa</text>
+                <circle cx="90" cy="46" r="15" fill="#e2604f" opacity="0.16"/>
+                <circle cx="90" cy="46" r="12" fill="#e2604f" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="90" y="49.6" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+                <circle cx="158" cy="46" r="15" fill="#e2604f" opacity="0.16"/>
+                <circle cx="158" cy="46" r="12" fill="#e2604f" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="158" y="49.6" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+                <g clip-path="url(#foldclip)">
+                  <rect x="201" y="31" width="126" height="30" rx="15" fill="#e2604f" opacity="0.16"/>
+                  <rect x="204" y="34" width="120" height="24" rx="12" fill="#e2604f" stroke="#ffffff" stroke-width="1.8"/>
+                  <text x="218" y="49.6" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+                </g>
+                <!-- 显示轨 2：5 号键（sol）+ 合并长按短条与下落音符 5 -->
+                <circle cx="44" cy="104" r="17" fill="#ffffff" stroke="#8e6be0" stroke-width="2.2"/>
+                <text x="44" y="102.5" font-size="10.5" font-weight="700" fill="#6b4fc4">5</text>
+                <text x="44" y="112.5" font-size="7" font-weight="500" fill="#75819a">sol</text>
+                <rect x="115" y="91" width="50" height="26" rx="13" fill="#8e6be0" opacity="0.16"/>
+                <rect x="118" y="94" width="44" height="20" rx="10" fill="#8e6be0" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="140" y="107.4" font-size="9.5" font-weight="700" fill="#ffffff">5</text>
+                <circle cx="220" cy="104" r="15" fill="#8e6be0" opacity="0.16"/>
+                <circle cx="220" cy="104" r="12" fill="#8e6be0" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="220" y="107.6" font-size="10.5" font-weight="700" fill="#ffffff">5</text>
+                <!-- 5 号按键上方的音符图标：向左旋转 10°，完整显示在最上层 -->
+                <g transform="rotate(-10 44 87)">
+                  <rect x="32" y="75" width="24" height="24" rx="5.5" fill="#3d6fe8"/>
+                  <ellipse cx="41.9" cy="91.8" rx="3.75" ry="2.64" fill="#fafcff"/>
+                  <rect x="44" y="80.25" width="2.25" height="10.5" fill="#fafcff"/>
+                  <polygon points="46.25,80.25 52.25,82.5 52.25,85.5 46.25,83.25" fill="#fafcff"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <h3>布谷快跑</h3>
+          <p>2 键横向表现：跟弹层左侧两键竖排、音符自右向左滚动；对齐游戏后与 7k 共用同一块整底板，右侧整段宽度都成为反应窗口。</p>
+          <div class="play-tags">
+            <span class="tag tag-accent">fold: 2</span><span class="tag">horizontal</span><span class="tag">横向双轨</span>
+          </div>
+          <a class="play-link" href="gameplay.html#run">查看玩法细则
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="play-card accent-brick reveal">
+          <div class="play-art">
+            <svg viewBox="0 0 300 150" role="img" aria-label="布谷接盘示意">
+              <g font-family="inherit" font-weight="700" text-anchor="middle">
+                <circle cx="96" cy="34" r="15" fill="#e8a33d" opacity="0.16"/>
+                <circle cx="96" cy="34" r="12" fill="#e8a33d" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="96" y="37.6" font-size="10.5" fill="#ffffff">3</text>
+                <circle cx="176" cy="58" r="15" fill="#8e6be0" opacity="0.16"/>
+                <circle cx="176" cy="58" r="12" fill="#8e6be0" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="176" y="61.6" font-size="10.5" fill="#ffffff">5</text>
+                <circle cx="216" cy="26" r="15" fill="#4c7df0" opacity="0.16"/>
+                <circle cx="216" cy="26" r="12" fill="#4c7df0" stroke="#ffffff" stroke-width="1.8"/>
+                <text x="216" y="29.6" font-size="10.5" fill="#ffffff">1</text>
+              </g>
+              <path d="M30 122H106M30 122l10-6M30 122l10 6" stroke="#c9a67a" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M270 122H194M270 122l-10-6M270 122l-10 6" stroke="#c9a67a" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <g class="anim-on-hover anim-slide-r">
+                <!-- 接盘：仅保留原淡紫梯形盘口与蓝色音符图标（已去掉灰色盘体） -->
+                <polygon points="112.8,103 189.2,103 176,117 126,117" fill="#e5c8ee" stroke="#b877d4" stroke-width="1.3" stroke-linejoin="round"/>
+                <rect x="139" y="116" width="24" height="24" rx="6" fill="#3d6fe8"/>
+                <g transform="translate(143.2 117.1) scale(0.48)" fill="#ffffff">
+                  <ellipse cx="12" cy="34" rx="7.6" ry="5.4" transform="rotate(-22 12 34)"/>
+                  <rect x="17.5" y="6" width="2.6" height="28" rx="1.3"/>
+                  <path d="M20.1 6c7 3 10.4 8.6 9.4 16-1.5-5.6-4.9-9.3-9.4-11z"/>
+                </g>
+              </g>
+              <path d="M40 104H96M40 104l8-5M40 104l8 5" stroke="#ef8a22" stroke-width="2" stroke-linecap="round" opacity="0.5" fill="none"/>
+            </svg>
+          </div>
+          <h3>布谷接盘</h3>
+          <p>不按固定轨道键：底部左右移动盘子接住下落音符，默认 <span class="key">←</span> <span class="key">→</span> 移动、<span class="key">Shift</span> 加速，也可切换鼠标跟随。</p>
+          <div class="play-tags">
+            <span class="tag tag-accent">play: brick</span><span class="tag">x 坐标编辑</span><span class="tag">平滑自动弹奏</span>
+          </div>
+          <a class="play-link" href="gameplay.html#brick">查看玩法细则
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="play-card accent-legend reveal">
+          <div class="play-art">
+            <svg viewBox="0 0 300 150" role="img" aria-label="布谷传说示意：三向来音、中央图标、蓝色盾牌与淡黄色判定线">
+              <!-- 来音引导虚线 -->
+              <g stroke="#e0d5fc" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round">
+                <path d="M56 80H126"/>
+                <path d="M150 40V56"/>
+                <path d="M244 80H174"/>
+              </g>
+              <!-- 三向来音 -->
+              <g font-family="inherit" font-weight="700" text-anchor="middle">
+                <circle cx="40" cy="80" r="14" fill="#8e6be0" opacity="0.16"/>
+                <circle cx="40" cy="80" r="11" fill="#8e6be0" stroke="#ffffff" stroke-width="1.6"/>
+                <text x="40" y="83.3" font-size="9.5" fill="#ffffff">5</text>
+                <circle cx="150" cy="24" r="14" fill="#4c7df0" opacity="0.16"/>
+                <circle cx="150" cy="24" r="11" fill="#4c7df0" stroke="#ffffff" stroke-width="1.6"/>
+                <text x="150" y="27.3" font-size="9.5" fill="#ffffff">1</text>
+                <circle cx="260" cy="80" r="14" fill="#2fa8c7" opacity="0.16"/>
+                <circle cx="260" cy="80" r="11" fill="#2fa8c7" stroke="#ffffff" stroke-width="1.6"/>
+                <text x="260" y="83.3" font-size="9.5" fill="#ffffff">6</text>
+              </g>
+              <!-- 蓝色盾牌（左侧当前盾位）：蓝色光晕 + 蓝色盾体 + 亮芯 -->
+              <g stroke-linecap="round">
+                <line x1="100" y1="48" x2="100" y2="112" stroke="#7ec4ff" stroke-width="16" opacity="0.32"/>
+                <line x1="100" y1="48" x2="100" y2="112" stroke="#4f93f5" stroke-width="5.5"/>
+                <line x1="100" y1="48" x2="100" y2="112" stroke="#d9edff" stroke-width="1.8" opacity="0.9"/>
+              </g>
+              <!-- 淡黄色判定线（右侧挡位） -->
+              <line x1="200" y1="61" x2="200" y2="99" stroke="#e6d98f" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- 中央图标：背景辉光 + 蓝色圆角方块 + 白色音符 -->
+              <circle cx="150" cy="80" r="30" fill="#7ec4ff" opacity="0.2"/>
+              <circle cx="150" cy="80" r="26" fill="#acdcff" opacity="0.36"/>
+              <rect x="130" y="60" width="40" height="40" rx="9" fill="#3d6fe8"/>
+              <ellipse cx="146.5" cy="88" rx="6.25" ry="4.4" fill="#fafcff"/>
+              <rect x="150" y="68.75" width="3.75" height="17.5" fill="#fafcff"/>
+              <polygon points="153.75,68.75 163.75,72.5 163.75,77.5 153.75,73.75" fill="#fafcff"/>
+            </svg>
+          </div>
+          <h3>布谷传说</h3>
+          <p>仿弹幕战斗框：音符从左 / 上 / 右飞向中央图标，用 <span class="key">A</span> <span class="key">W</span> <span class="key">D</span> 把盾牌切到对应方向挡音，判定带三色分档。</p>
+          <div class="play-tags">
+            <span class="tag tag-accent">fold: 3</span><span class="tag">stage</span><span class="tag">三向均衡</span>
+          </div>
+          <a class="play-link" href="gameplay.html#legend">查看玩法细则
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+
+        <article class="play-card accent-ring reveal">
+          <div class="play-art">
+            <svg viewBox="0 0 300 150" role="img" aria-label="布谷御环示意">
+              <!-- 判定虚线圆环（淡黄色） -->
+              <circle cx="150" cy="75" r="46" fill="none" stroke="#e6d98f" stroke-width="2.2" stroke-dasharray="5 6" stroke-linecap="round"/>
+              <!-- 四向引导刻度 -->
+              <g transform="translate(150 75)" stroke="#e6d98f" stroke-width="2.2" stroke-linecap="round" opacity="0.7">
+                <path d="M0 -58V-72M0 58V72M-58 0H-72M58 0H72"/>
+              </g>
+              <!-- 来音 -->
+              <g font-family="inherit" font-weight="700" text-anchor="middle">
+                <circle cx="150" cy="14" r="13" fill="#2fa8c7" opacity="0.16"/>
+                <circle cx="150" cy="14" r="10" fill="#2fa8c7" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="150" y="17" font-size="9" fill="#ffffff">6</text>
+                <circle cx="224" cy="40" r="13" fill="#4c7df0" opacity="0.16"/>
+                <circle cx="224" cy="40" r="10" fill="#4c7df0" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="224" y="43" font-size="9" fill="#ffffff">1</text>
+                <circle cx="236" cy="96" r="13" fill="#34b27b" opacity="0.16"/>
+                <circle cx="236" cy="96" r="10" fill="#34b27b" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="236" y="99" font-size="9" fill="#ffffff">2</text>
+                <circle cx="96" cy="126" r="13" fill="#2fa8c7" opacity="0.16"/>
+                <circle cx="96" cy="126" r="10" fill="#2fa8c7" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="96" y="129" font-size="9" fill="#ffffff">6</text>
+                <circle cx="60" cy="64" r="13" fill="#34b27b" opacity="0.16"/>
+                <circle cx="60" cy="64" r="10" fill="#34b27b" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="60" y="67" font-size="9" fill="#ffffff">2</text>
+              </g>
+              <!-- 蓝色盾牌弧（当前盾位）：蓝色光晕 + 蓝色盾体 + 亮芯 -->
+              <g fill="none" stroke-linecap="round" transform="rotate(-58 150 75)">
+                <circle cx="150" cy="75" r="46" stroke="#7ec4ff" stroke-width="16" stroke-dasharray="52 237" opacity="0.32"/>
+                <circle cx="150" cy="75" r="46" stroke="#4f93f5" stroke-width="7" stroke-dasharray="52 237"/>
+                <circle cx="150" cy="75" r="46" stroke="#d9edff" stroke-width="1.8" stroke-dasharray="50.5 237" opacity="0.9"/>
+              </g>
+              <!-- 中央图标：背景辉光 + 蓝色圆角方块 + 白色音符 -->
+              <circle cx="150" cy="75" r="30" fill="#7ec4ff" opacity="0.2"/>
+              <circle cx="150" cy="75" r="26" fill="#acdcff" opacity="0.36"/>
+              <rect x="130" y="55" width="40" height="40" rx="9" fill="#3d6fe8"/>
+              <ellipse cx="146.5" cy="83" rx="6.25" ry="4.4" fill="#fafcff"/>
+              <rect x="150" y="63.75" width="3.75" height="17.5" fill="#fafcff"/>
+              <polygon points="153.75,63.75 163.75,67.5 163.75,72.5 153.75,68.75" fill="#fafcff"/>
+            </svg>
+          </div>
+          <h3>布谷御环</h3>
+          <p>接盘与传说的圆环结合体：音符从圆周各方向沿半径飞向图标，四键组合出八个方向转动圆弧盾牌，或鼠标跟随。</p>
+          <div class="play-tags">
+            <span class="tag tag-accent">fold: 4</span><span class="tag">defense</span><span class="tag">八方向盾牌</span>
+          </div>
+          <a class="play-link" href="gameplay.html#ring">查看玩法细则
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 判定可视化 + 互转 -->
+  <section class="section section--alt">
+    <div class="container grid-2" style="align-items:center;gap:36px">
+      <div class="reveal">
+        <span class="kicker">Judge Window</span>
+        <h2 style="font-size:clamp(24px,2.6vw,32px)">判定矩形可视化，节奏心里有数</h2>
+        <p style="color:var(--ink-2);margin:12px 0 16px">开启「设置 → 高级 → 显示判定窗口」后，7k / 折叠谱、布谷快跑、布谷接盘与布谷传说都会在判定点绘制半透明判定矩形：提前侧是 PERFECT / GREAT / GOOD 三色带，迟到侧同样三色并多出一段淡红 MISS；色带长度只随音符流速与判定难度变化。</p>
+        <ul class="spec-list">
+          <li><strong>7k / 折叠 1–6k / 布谷快跑</strong>：宽度取识别到的按键直径，按行进方向对称分档</li>
+          <li><strong>布谷接盘</strong>：只在触线后可判，画迟到侧 0..GOOD 单色命中带 + MISS 段</li>
+          <li><strong>布谷御环</strong>：以圆环为界绘制全周同心环带，并高亮当前盾牌所在扇区</li>
+        </ul>
+        <a class="btn btn-ghost" style="margin-top:20px" href="gameplay.html#judge">查看判定矩形说明</a>
+      </div>
+      <div class="flow reveal">
+        <svg viewBox="0 0 480 300" role="img" aria-label="判定窗口示意">
+          <rect x="0" y="0" width="480" height="300" rx="14" fill="#fff"/>
+          <!-- bands -->
+          <g opacity="0.95">
+            <rect x="70" y="30" width="340" height="30" fill="#dff5ea"/>
+            <rect x="70" y="60" width="340" height="30" fill="#e3f0ff"/>
+            <rect x="70" y="90" width="340" height="34" fill="#fff3d6"/>
+            <rect x="70" y="124" width="340" height="34" fill="#fff3d6"/>
+            <rect x="70" y="158" width="340" height="30" fill="#e3f0ff"/>
+            <rect x="70" y="188" width="340" height="30" fill="#dff5ea"/>
+            <rect x="70" y="218" width="340" height="40" fill="#fdecec"/>
+          </g>
+          <g font-size="11" font-weight="700" fill="#3f4a60" font-family="inherit">
+            <text x="78" y="49">提前 · PERFECT</text>
+            <text x="78" y="79">提前 · GREAT</text>
+            <text x="78" y="112">提前 · GOOD</text>
+            <text x="78" y="145">迟到 · GOOD</text>
+            <text x="78" y="178">迟到 · GREAT</text>
+            <text x="78" y="208">迟到 · PERFECT</text>
+            <text x="78" y="243" fill="#b23a3e">迟到 · MISS</text>
+          </g>
+          <path d="M40 126H440" stroke="#3b6ef6" stroke-width="3" stroke-dasharray="7 5"/>
+          <circle cx="240" cy="126" r="18" fill="#eaf0ff" stroke="#3b6ef6" stroke-width="2"/><text x="240" y="131" text-anchor="middle" font-size="11" font-weight="700" fill="#2448b8" font-family="inherit">命中</text>
+          <path d="M30 30V258M30 30l-5 8M30 30l5 8" stroke="#9aa7bf" stroke-width="1.6" fill="none"/>
+          <text x="18" y="150" font-size="11" fill="#75819a" text-anchor="middle" transform="rotate(-90 18 150)" font-family="inherit">可用行程</text>
+          <path d="M240 276V258" stroke="#b23a3e" stroke-width="2"/><text x="240" y="290" text-anchor="middle" font-size="11" fill="#b23a3e" font-weight="700" font-family="inherit">GOOD 末端线 = MISS 判定线</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section">
+    <div class="container">
+      <div class="download-card reveal">
+        <div>
+          <span class="eyebrow">最新版本 v0.9.1 · 2026-12-31</span>
+          <h2 style="margin-top:14px">免费下载，解压即用</h2>
+          <p>Windows 10 / 11 x64 单目录免安装，无运行期依赖；不收费、无账号、无联网校验（仅启动时在后台检查新版本）。</p>
+          <div class="dl-meta">
+            <span class="tag">Windows x64</span><span class="tag">免安装</span><span class="tag">简体中文</span><span class="tag">MIT 仅源代码</span>
+          </div>
+          <div class="hero-cta" style="margin-top:0">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ziyezyk/BuguBox/releases" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              前往 GitHub Releases
+            </a>
+            <a class="btn btn-ghost btn-lg" href="download.html">校验值与文档</a>
+          </div>
+        </div>
+        <dl class="dl-facts">
+          <div><span>发布包</span><span class="v">BuguBox-v0.9.1-win64.zip</span></div>
+          <div><span>平台</span><span class="v">Windows 10 / 11 x64</span></div>
+          <div><span>运行期依赖</span><span class="v">无</span></div>
+          <div><span>界面语言</span><span class="v">简体中文</span></div>
+          <div><span>内置曲目</span><span class="v">7 首</span></div>
+        </dl>
+      </div>
+      <div class="notice blue reveal" style="margin-top:24px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <div><strong>说明：</strong>布谷音盒是独立的非官方粉丝工具，与任何游戏开发商、运营方无关，仅供学习交流与个人练习使用。请遵守目标游戏的用户协议与相关规定，使用本软件（包括自动弹奏等功能）产生的风险由使用者自行承担。随程序内嵌的竖笛 / 吉他音色采样来源于目标游戏，版权归原权利人所有，不在 MIT 许可范围内。</div>
+      </div>
+
+      <!-- 友情链接 -->
+      <div class="friend-zone reveal" id="friend-links">
+        <div class="friend-zone-head">
+          <span class="kicker">Friend Links</span>
+          <h2>友情链接</h2>
+        </div>
+        <div class="friend-zone-list">
+          <a class="friend-card" href="https://bugu-tunes.yixiaojiu.top" target="_blank" rel="noopener noreferrer">
+            <span class="friend-card-brand">
+              <img class="friend-card-logo" src="assets/img/friend-bugu-tunes.png" alt="" width="36" height="36" loading="lazy">
+              <span class="friend-card-text">
+                <span class="friend-card-name">布谷小调</span>
+                <span class="friend-card-desc">500＋谱面一键导入</span>
+              </span>
+            </span>
+            <span class="friend-card-go">访问友链 ↗</span>
+          </a>
+          <a class="friend-card" href="https://midi.ziyezyk.uk/" target="_blank" rel="noopener noreferrer">
+            <span class="friend-card-brand">
+              <img class="friend-card-logo" src="assets/img/friend-midi-studio.png" alt="" width="36" height="36" loading="lazy">
+              <span class="friend-card-text">
+                <span class="friend-card-name">MIDI Piano Studio</span>
+                <span class="friend-card-desc">为扒谱和编谱而做的 MIDI 编辑器</span>
+              </span>
+            </span>
+            <span class="friend-card-go">访问友链 ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/img/app.ico" alt="">布谷音盒 BuguBox</div>
+        <p>面向 7 键音阶小游戏的独立外部悬浮层与谱面工具。<br>单目录免安装，不修改游戏文件、不读写游戏内存。</p>
+      </div>
+      <div>
+        <h5>站点导航</h5>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能说明</a></li>
+          <li><a href="gameplay.html">玩法详解</a></li>
+          <li><a href="download.html">下载与文档</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>链接</h5>
+        <ul>
+          <li><a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/ziyezyk/BuguBox/releases" target="_blank" rel="noopener">Releases 下载页</a></li>
+          <li><a href="https://github.com/ziyezyk/BuguBox/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可证（仅源代码）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BuguBox · v0.9.1</span>
+      <span>非官方粉丝工具，与任何游戏开发商、运营方无关</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

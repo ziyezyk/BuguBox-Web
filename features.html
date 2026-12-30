@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>功能说明 — 布谷音盒 BuguBox</title>
+  <meta name="description" content="布谷音盒（BuguBox）功能说明：曲库与导入、编谱器、跟弹悬浮层与发声、评分、版本更新、设置与键位、导入导出。">
+  <link rel="icon" href="assets/img/app.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/img/app.ico" alt="">布谷音盒 <small>BuguBox</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html" class="is-active">功能</a>
+      <a href="gameplay.html">玩法</a>
+      <a href="download.html">下载与文档</a>
+      <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="download.html">下载 v0.9.1</a>
+      <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">首页</a>
+    <a href="features.html" class="is-active">功能</a>
+    <a href="gameplay.html">玩法</a>
+    <a href="download.html">下载与文档</a>
+    <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Features</span>
+      <h1>功能一览</h1>
+      <p>从曲库、编谱到跟弹与评分，所有功能都围绕「把谱面看得更清楚、跟得更稳」展开；全部在本机运行，不需要账号，也不需要联网校验。</p>
+      <div class="play-tags">
+        <a class="tag" href="#library">曲库与导入</a>
+        <a class="tag" href="#studio">编谱器</a>
+        <a class="tag" href="#overlay">跟弹悬浮层</a>
+        <a class="tag" href="#score">评分与更新</a>
+        <a class="tag" href="#settings">设置与键位</a>
+        <a class="tag" href="#privacy">安全与隐私</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 曲库 -->
+  <section class="section" id="library">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Library</span>
+        <h2>内置曲库与导入</h2>
+        <p>随包附带 7 首内置谱面：公有领域旋律《小星星》《两只老虎》《欢乐颂》《伦敦桥》《玛丽有只小羊羔》《铃儿响叮当》与长按测试谱《长按测试》，统一竖笛音色、难度 1 星。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <h3>曲库列表</h3>
+          <p>扫描 <code>charts\*.xbgd</code>，缩略图显示评分（未评分音符图标；金色 S / 银灰 S / A / B / C）；列表行右侧以音色胶囊显示竖笛（蓝色）或吉他（橙色），草稿保留「草稿」标注。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <h3>搜索与筛选</h3>
+          <p>支持标题与拼音首字母搜索（原生输入框：鼠标定位 / 拖动框选、复制粘贴与输入法）；筛选分为「全部 / 多键折叠库 / 收藏」，多键折叠库下按 1–6 键与布谷接盘 / 布谷快跑 / 布谷传说 / 布谷御环分类。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></span>
+          <h3>多格式导入</h3>
+          <p>导入 <code>.xbgd</code> / <code>.mid</code> / <code>.midi</code> / <code>.json</code>；JSON 兼容外部 <code>sheet</code> 字符格谱面并识别 <code>instrument</code> / <code>subtitle</code> / <code>author</code> / <code>tags</code> / <code>difficulty</code> / <code>notes</code> 等元信息。</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card reveal">
+          <h3 style="margin-top:0">MIDI 导入规则</h3>
+          <ul class="spec-list">
+            <li>仅支持 C4 或 C5 单一八度的白键，两者不可混用。</li>
+            <li>跨轨同刻的和弦按单声部策略拒绝，并列出同刻音符。</li>
+            <li>相邻连奏重叠会自动把前音时值截到后音起点，以消除重叠。</li>
+            <li>MIDI 不含乐器 / 难度等元信息：导入后默认竖笛音色，详情卡显示「※ mid导入没有有效信息」。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin-top:0">JSON 字符格与详情卡</h3>
+          <ul class="spec-list">
+            <li><code>sheet</code> 字符格：每拍一个记号，<code>A S D F J K L</code> 或数字 <code>1–7</code> 落轨 0–6，<code>0</code> 休止、<code>-</code> 延长前一个音，<code>[X…]</code> 把一拍平分给括号内任意个符号，每格 <code>1/L</code> 拍；上限 200000 拍 / 2000000 格。</li>
+            <li>详情卡中乐器以胶囊显示（竖笛蓝色、吉他橙色），难度以五颗五角星显示、点亮数 = 难度 0–5；谱面作者 / 歌曲出处各占一行，说明排在标签下方。</li>
+            <li>完整写法见仓库 <code>docs/谱面格式.md</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 编谱器 -->
+  <section class="section section--alt" id="studio">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Studio</span>
+        <h2>编谱器：改谱、预览、玩法转换一站完成</h2>
+        <p>事件表直接编辑起始 / 按下 / 间隔 / 键位，右侧整曲下落时间轴实时预览；更改在撤销重做范围内，可随时回退。</p>
+      </div>
+      <div class="grid-2" style="align-items:center;gap:36px">
+        <div class="detail-art reveal" style="order:2">
+          <svg viewBox="0 0 480 300" role="img" aria-label="编谱器事件表与时间轴预览示意">
+            <rect x="0" y="0" width="480" height="300" rx="14" fill="#f5f8ff"/>
+            <rect x="18" y="20" width="236" height="260" rx="12" fill="#fff" stroke="#dde6fa"/>
+            <text x="32" y="44" font-size="12" font-weight="700" fill="#141a2b" font-family="inherit">事件表</text>
+            <text x="240" y="44" text-anchor="end" font-size="10.5" fill="#75819a" font-family="inherit">BPM 120 · 步进 1/4</text>
+            <g font-family="inherit" font-size="10.5" fill="#75819a">
+              <text x="32" y="68">起始</text><text x="88" y="68">键位</text><text x="146" y="68">间隔</text><text x="206" y="68">时值</text>
+            </g>
+            <path d="M30 76H242" stroke="#e8edf8"/>
+            <g font-family="inherit" font-size="11" fill="#3f4a60">
+              <rect x="26" y="84" width="220" height="28" rx="7" fill="#eaf0ff"/>
+              <text x="32" y="102">1.000</text><text x="88" y="102">F</text><text x="146" y="102">0.500</text><text x="206" y="102">0.250</text>
+              <text x="32" y="130">1.500</text><text x="88" y="130">J</text><text x="146" y="130">0.500</text><text x="206" y="130">0.250</text>
+              <text x="32" y="158">2.000</text><text x="88" y="158">K</text><text x="146" y="158">0.750</text><text x="206" y="158">0.500</text>
+              <text x="32" y="186">2.750</text><text x="88" y="186">F</text><text x="146" y="186">0.500</text><text x="206" y="186">0.250</text>
+              <text x="32" y="214">3.250</text><text x="88" y="214">D</text><text x="146" y="214">0.500</text><text x="206" y="214">0.250</text>
+            </g>
+            <g font-family="inherit" font-size="10.5">
+              <rect x="26" y="232" width="52" height="26" rx="7" fill="#fff" stroke="#d9e3fb"/><text x="52" y="249" text-anchor="middle" fill="#3f4a60">撤销</text>
+              <rect x="84" y="232" width="52" height="26" rx="7" fill="#fff" stroke="#d9e3fb"/><text x="110" y="249" text-anchor="middle" fill="#3f4a60">重做</text>
+              <rect x="142" y="232" width="52" height="26" rx="7" fill="#eaf0ff" stroke="#3b6ef6"/><text x="168" y="249" text-anchor="middle" fill="#2448b8" font-weight="700">转换谱面</text>
+              <rect x="200" y="232" width="46" height="26" rx="7" fill="#3b6ef6"/><text x="223" y="249" text-anchor="middle" fill="#fff" font-weight="700">保存</text>
+            </g>
+            <!-- timeline -->
+            <rect x="270" y="20" width="192" height="260" rx="12" fill="#fff" stroke="#dde6fa"/>
+            <text x="284" y="44" font-size="12" font-weight="700" fill="#141a2b" font-family="inherit">下落预览</text>
+            <g stroke="#f0f3fa"><path d="M284 54v210M314 54v210M344 54v210M374 54v210M404 54v210M434 54v210"/></g>
+            <g font-family="inherit" font-weight="700" text-anchor="middle">
+              <circle cx="299" cy="80" r="12" fill="#4c7df0" opacity="0.16"/>
+              <circle cx="299" cy="80" r="9" fill="#4c7df0" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="299" y="82.7" font-size="8" fill="#ffffff">1</text>
+              <circle cx="329" cy="110" r="12" fill="#34b27b" opacity="0.16"/>
+              <circle cx="329" cy="110" r="9" fill="#34b27b" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="329" y="112.7" font-size="8" fill="#ffffff">2</text>
+              <rect x="407" y="93" width="24" height="52" rx="12" fill="#8e6be0" opacity="0.16"/>
+              <rect x="410" y="96" width="18" height="46" rx="9" fill="#8e6be0" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="419" y="121.7" font-size="8" fill="#ffffff">5</text>
+              <circle cx="359" cy="142" r="12" fill="#e8a33d" opacity="0.16"/>
+              <circle cx="359" cy="142" r="9" fill="#e8a33d" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="359" y="144.7" font-size="8" fill="#ffffff">3</text>
+              <circle cx="389" cy="170" r="12" fill="#e2604f" opacity="0.16"/>
+              <circle cx="389" cy="170" r="9" fill="#e2604f" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="389" y="172.7" font-size="8" fill="#ffffff">4</text>
+              <circle cx="329" cy="196" r="12" fill="#34b27b" opacity="0.16"/>
+              <circle cx="329" cy="196" r="9" fill="#34b27b" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="329" y="198.7" font-size="8" fill="#ffffff">2</text>
+            </g>
+            <path d="M282 228H450" stroke="#3b6ef6" stroke-width="2.5"/>
+            <text x="286" y="246" font-size="10" fill="#75819a" font-family="inherit">滚轮滚动 · Ctrl+滚轮缩放 · 点击反查</text>
+          </svg>
+        </div>
+        <div class="reveal" style="order:1">
+          <ul class="spec-list">
+            <li><strong>事件编辑</strong>：直接改起始 / 按下 / 间隔 / 键位；标题、BPM、步进行内编辑（标题为原生输入框）；支持撤销重做、量化、按键记录。</li>
+            <li><strong>音色与难度</strong>：谱面信息卡一键切换竖笛 / 吉他（写入 <code>.xbgd</code> 头部 <code>instrument: guitar</code>，每首歌可单独设置），难度 0–5 写入 <code>difficulty:</code>。</li>
+            <li><strong>时间轴预览</strong>：右侧整曲下落预览，滚轮滚动、<code>Ctrl+滚轮</code> 缩放、按谱面音色播放采样预览声；点击预览音符可反查并置顶选中事件表对应行。</li>
+            <li><strong>玩法转换</strong>：工具栏「转换谱面」可把谱面复制转换为 1–6 键折叠谱与布谷快跑 / 布谷接盘 / 布谷传说 / 布谷御环副本，也可还原普通谱；详见 <a href="gameplay.html#convert">玩法互转与还原</a>。</li>
+            <li><strong>只读守卫</strong>：折叠谱与各玩法谱的节奏、增删音符类操作会被拦截并提示可编辑项（如接盘 / 御环只编辑 x、传说只编辑来向），避免破坏原始 7 键数据。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 跟弹悬浮层 -->
+  <section class="section" id="overlay">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Overlay</span>
+        <h2>跟弹悬浮层与独立发声</h2>
+        <p>透明叠加在游戏上层，不修改游戏文件、不读写游戏内存；既可以对齐游戏跟弹，也可以脱离游戏独立打谱。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18"/></svg></span>
+          <h3>自动 / 手动对齐</h3>
+          <p>自动识别游戏窗口与键帽位置，也可手动对齐并保存；对齐通过抓取游戏客户区屏幕像素识别键帽，需保持目标窗口在前台且未被遮挡。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M12 2v20"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>双渲染后端</h3>
+          <p>默认使用 GPU 渲染（D3D11 + Direct2D + DirectComposition 透明合成交换链：静态底层预渲染为离屏位图、每帧直拷贝，动态层直接绘制）；设备不可用时自动回退 GDI+ 分层窗口。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <h3>按谱面音色发声</h3>
+          <p>未对齐游戏时按键按谱面音色（随程序内嵌的竖笛 / 吉他采样）发声；竖笛按住循环延音、松开约 80ms 柔和收尾；吉他单次拨弦 2.8s 自然衰减、松键不截断、重按 15ms 淡出。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-legend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+          <h3>单声部抢占</h3>
+          <p>未对齐独立弹奏启用单声部抢占：任意新按键会把其余键位正在发声与淡出的声部在 10–15ms 内快速淡出（同刻触发的同批按键仍同时起音），只保留最新按下的音，避免叠加嘈杂。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+          <h3>自动弹奏</h3>
+          <p>对齐游戏后按谱面节奏自动发送对应按键；未对齐时的自动弹奏由叠加层按谱面音色采样发声（不向游戏注入按键）；对齐游戏后按键自动静音。</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9h12M6 13h8"/></svg></span>
+          <h3>界面可调</h3>
+          <p>演奏 HUD 与轨道底板（黑底）可在高级页开关；编辑页轨道预览固定显示不提供关闭；帧率上限 30–240 FPS 步长 10（默认 120），设置页显示当前显示器刷新率与建议值。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评分 / 更新 / 设置 / 导出 -->
+  <section class="section section--alt" id="score">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Score &amp; Settings</span>
+        <h2>评分、更新与设置</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <span class="card-icon c-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg></span>
+          <h3>曲终评分</h3>
+          <ul class="spec-list">
+            <li>一局结束按判定统计结算：ACC 100% 金 S；全连且 ACC ≥ 95% 银 S；其余按 ≥90% / ≥80% 分 A / B / C。</li>
+            <li>评级只升不降，写入 <code>ratings.txt</code> 并刷新曲库图标。</li>
+            <li>合并长条的计分、音符总数与评级分母都按判定单位数结算。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="card-icon c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
+          <h3>版本更新提示</h3>
+          <ul class="spec-list">
+            <li>启动后在后台访问 GitHub Releases 检查新版本，不上传本地数据。</li>
+            <li>左下角状态卡与「设置 → 高级 → 版本与状态」卡功能一致，整卡可点击。</li>
+            <li>显示「有新版本更新（点此跳转）」时点击打开 Releases 下载页；其余状态点击只手动重新检查一次，不跳转。</li>
+          </ul>
+        </div>
+        <div class="card reveal" id="settings">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 8 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.6 15H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 3.6V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <h3>设置与键位</h3>
+          <ul class="spec-list">
+            <li>判定难度 / 偏移、音符流速（0.1–5.0 秒，最多一位小数，± 每次 0.1 秒）、点击穿透、帧率上限。</li>
+            <li>键位重绑为映射转发：游戏内 <code>A S D F J K L</code> 固定不变，改绑后按新键时拦截物理键并向游戏发送该轨固定键（如轨道 1 改 <code>Z</code> → 按 <code>Z</code> 游戏收到 <code>A</code>）。</li>
+            <li>风险告知授权独立入口，折叠谱按键映射、自定义轨道键与自动弹奏共用；进入「游戏键位设置」改绑轨道键前须先授权。</li>
+            <li>目标窗口只能绑定一个，重新选择会替换旧目标；高级页含显示判定窗口（默认关闭）、演奏 HUD、轨道底板、路径、日志、格式转换与恢复默认。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <span class="card-icon c-brick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+          <h3>导入导出</h3>
+          <ul class="spec-list">
+            <li>高级页「格式转换」可把 <code>.xbgd</code> 逆向导出为 <code>.mid</code>（C4 白键单轨 SMF）或 bugu-tunes 兼容 <code>.json</code>。</li>
+            <li>曲库详情卡另有「转为 MIDI」「转为 JSON」快捷按钮，直接导出当前选中谱面。</li>
+            <li>支持导入 <code>.xbgd</code> / <code>.mid</code> / <code>.midi</code> / <code>.json</code>，规则见上文。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全与隐私 -->
+  <section class="section" id="privacy">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Safety &amp; Privacy</span>
+        <h2>本地优先，边界清晰</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3 style="margin-top:0">运行与隐私</h3>
+          <ul class="spec-list">
+            <li>单目录免安装的 Windows x64 程序（C++17 + zig cc + Win32），无运行期依赖。</li>
+            <li>不修改游戏文件、不读写游戏内存；启动时仅在后台访问 GitHub Releases 检查新版本，不上传任何本地数据。</li>
+            <li>运行日志默认脱敏：谱面只记文件名、对齐只记结果，不写路径与几何；排查对齐问题时可加 <code>--log-verbose</code>，此时生成的日志请勿公开。</li>
+            <li>发布版不编入 <code>--selftest</code>、<code>--dump-grab</code>、<code>--studio-import=</code>、<code>--render=</code> 等调试开关；<code>grab.bmp</code> 含目标窗口客户区画面，请勿分享。</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin-top:0">许可与质量</h3>
+          <ul class="spec-list">
+            <li>源代码采用 MIT 许可；随程序内嵌的竖笛 / 吉他音色采样来源于目标游戏，版权归原权利人所有，不在 MIT 许可范围内。</li>
+            <li>构建自带 12 套自检：score / key_fold / midi / json_chart / chart_export / preview_audio / editor_model / rating / target / auto_play / lane_sound / update_check。</li>
+            <li>非官方粉丝工具，与任何游戏开发商、运营方无关；请遵守目标游戏的用户协议与相关规定。</li>
+          </ul>
+          <div class="notice" style="margin-top:16px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+            <div>使用自动弹奏等功能产生的风险由使用者自行承担，完整条款见仓库 <code>docs/风险告知.md</code> 与程序内弹窗。</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:28px;text-align:center" class="reveal">
+        <a class="btn btn-primary" href="download.html">下载 v0.9.1
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/img/app.ico" alt="">布谷音盒 BuguBox</div>
+        <p>面向 7 键音阶小游戏的独立外部悬浮层与谱面工具。<br>单目录免安装，不修改游戏文件、不读写游戏内存。</p>
+      </div>
+      <div>
+        <h5>站点导航</h5>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="features.html">功能说明</a></li>
+          <li><a href="gameplay.html">玩法详解</a></li>
+          <li><a href="download.html">下载与文档</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>链接</h5>
+        <ul>
+          <li><a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/ziyezyk/BuguBox/releases" target="_blank" rel="noopener">Releases 下载页</a></li>
+          <li><a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">MIT 许可证（仅源代码）</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BuguBox · v0.9.1</span>
+      <span>非官方粉丝工具，与任何游戏开发商、运营方无关</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
