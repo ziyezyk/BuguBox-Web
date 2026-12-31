@@ -31,6 +31,45 @@
     });
   }
 
+  // 导航「作者链接」下拉：悬停由 CSS 控制，点击切换并支持点击外部 / Esc 关闭
+  var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
+  dropdowns.forEach(function (dd) {
+    var btn = dd.querySelector(".nav-dropdown-toggle");
+    if (!btn) return;
+    var setOpen = function (open) {
+      dd.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setOpen(!dd.classList.contains("is-open"));
+    });
+    dd.addEventListener("mouseenter", function () { btn.setAttribute("aria-expanded", "true"); });
+    dd.addEventListener("mouseleave", function () {
+      if (!dd.classList.contains("is-open")) btn.setAttribute("aria-expanded", "false");
+    });
+    dd.querySelectorAll(".nav-dropdown-menu a").forEach(function (a) {
+      a.addEventListener("click", function () { setOpen(false); });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    dropdowns.forEach(function (dd) {
+      if (!dd.contains(e.target)) {
+        dd.classList.remove("is-open");
+        var btn = dd.querySelector(".nav-dropdown-toggle");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    dropdowns.forEach(function (dd) {
+      dd.classList.remove("is-open");
+      var btn = dd.querySelector(".nav-dropdown-toggle");
+      if (btn) { btn.setAttribute("aria-expanded", "false"); btn.blur(); }
+    });
+  });
+
   // 滚动渐显
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

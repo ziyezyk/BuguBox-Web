@@ -17,10 +17,17 @@
       <a href="features.html">功能</a>
       <a href="gameplay.html" class="is-active">玩法</a>
       <a href="download.html">下载与文档</a>
-      <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-haspopup="true" aria-expanded="false">作者链接</button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a role="menuitem" href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+          <a role="menuitem" href="https://space.bilibili.com/1930658819" target="_blank" rel="noopener">B站主页</a>
+          <a role="menuitem" href="https://afdian.com/a/ziyezyk" target="_blank" rel="noopener">爱发电</a>
+        </div>
+      </div>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="download.html">下载 v0.9.1</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/ziyezyk/BuguBox/releases/download/v0.9.1/BuguBox-v0.9.1-win64.zip" target="_blank" rel="noopener">下载 v0.9.1</a>
       <button class="nav-toggle" type="button" aria-label="展开导航" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -32,6 +39,8 @@
     <a href="gameplay.html" class="is-active">玩法</a>
     <a href="download.html">下载与文档</a>
     <a href="https://github.com/ziyezyk/BuguBox" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://space.bilibili.com/1930658819" target="_blank" rel="noopener">B站主页</a>
+    <a href="https://afdian.com/a/ziyezyk" target="_blank" rel="noopener">爱发电</a>
   </div>
 </header>
 
@@ -410,20 +419,20 @@
         <div class="flow reveal">
           <svg viewBox="0 0 480 300" role="img" aria-label="判定窗口色带示意">
             <rect x="0" y="0" width="480" height="300" rx="14" fill="#fff"/>
-            <rect x="70" y="30" width="340" height="30" fill="#dff5ea"/>
-            <rect x="70" y="60" width="340" height="30" fill="#e3f0ff"/>
-            <rect x="70" y="90" width="340" height="34" fill="#fff3d6"/>
-            <rect x="70" y="124" width="340" height="34" fill="#fff3d6"/>
-            <rect x="70" y="158" width="340" height="30" fill="#e3f0ff"/>
-            <rect x="70" y="188" width="340" height="30" fill="#dff5ea"/>
+            <rect x="70" y="30" width="340" height="34" fill="#fff3d6"/>
+            <rect x="70" y="64" width="340" height="30" fill="#e3f0ff"/>
+            <rect x="70" y="94" width="340" height="30" fill="#dff5ea"/>
+            <rect x="70" y="124" width="340" height="30" fill="#dff5ea"/>
+            <rect x="70" y="154" width="340" height="30" fill="#e3f0ff"/>
+            <rect x="70" y="184" width="340" height="34" fill="#fff3d6"/>
             <rect x="70" y="218" width="340" height="40" fill="#fdecec"/>
             <g font-size="11" font-weight="700" fill="#3f4a60" font-family="inherit">
-              <text x="78" y="49">提前 · PERFECT</text>
-              <text x="78" y="79">提前 · GREAT</text>
-              <text x="78" y="112">提前 · GOOD</text>
-              <text x="78" y="145">迟到 · GOOD</text>
-              <text x="78" y="178">迟到 · GREAT</text>
-              <text x="78" y="208">迟到 · PERFECT</text>
+              <text x="78" y="51">提前 · GOOD</text>
+              <text x="78" y="83">提前 · GREAT</text>
+              <text x="78" y="113">提前 · PERFECT</text>
+              <text x="78" y="144">迟到 · PERFECT</text>
+              <text x="78" y="174">迟到 · GREAT</text>
+              <text x="78" y="205">迟到 · GOOD</text>
               <text x="78" y="243" fill="#b23a3e">迟到 · MISS</text>
             </g>
             <path d="M40 126H440" stroke="#3b6ef6" stroke-width="3" stroke-dasharray="7 5"/>
@@ -438,7 +447,7 @@
         <div class="reveal">
           <ul class="spec-list">
             <li><strong>判定矩形</strong>：7k / 折叠 1–6k（纵向）、布谷快跑（横向）、布谷接盘（盘子）与布谷传说的判定点均显示半透明判定矩形，宽度取识别到的游戏按键直径（布谷接盘取盘口宽度，均夹到轨距 − 2）。</li>
-            <li><strong>色带规则</strong>：沿行进方向以判定点为轴，提前侧（来音方向）依次为 PERFECT / GREAT / GOOD 三色带（提前超窗不产生 MISS，故无 MISS 段）；迟到侧同样三色带，并在 GOOD 末端线（即 MISS 判定线）之外到可用行程末端画淡红 MISS 段。</li>
+            <li><strong>色带规则</strong>：沿行进方向以判定点为轴，越靠近命中线档位越高：提前侧（来音方向）由远到近依次为 GOOD / GREAT / PERFECT 三色带（提前超窗不产生 MISS，故无 MISS 段）；迟到侧由近到远为 PERFECT / GREAT / GOOD 三色带，并在 GOOD 末端线（即 MISS 判定线）之外到可用行程末端画淡红 MISS 段。</li>
             <li><strong>长度</strong>：色带长度 = 固定速度（与 7k / NK 下落速度同口径，由设置里的音符流速决定）× 判定窗口时刻，只随流速与判定难度变化、不随难度变速度；可用行程不足时夹到行程末端。</li>
             <li><strong>布谷接盘</strong>：只在触线后可判且命中档位恒为 PERFECT，故只画迟到侧 0..GOOD 的单色命中带 + MISS 段（GOOD 之外）。</li>
             <li><strong>布谷御环</strong>：开启时以圆环为界绘制全周统一的同心环带（提前侧向外三色、迟到侧向内三色 + 淡红 MISS 段）并高亮当前盾牌所在扇区。</li>
@@ -480,23 +489,23 @@
           <g font-family="inherit" font-size="12.5" font-weight="700">
             <rect x="532" y="30" width="350" height="44" rx="10" fill="#eaf0ff" stroke="#c7d8ff"/>
             <text x="548" y="57" fill="#2448b8">1–6 键折叠谱</text>
-            <text x="866" y="57" text-anchor="end" font-size="11" font-weight="500" fill="#5b74b5">交互 / 楼梯 / 纵连 / 散键</text>
+            <text x="866" y="57" text-anchor="end" font-size="10.5" font-weight="500" fill="#5b74b5">1–6 键 · 更少的键玩原谱</text>
 
             <rect x="532" y="82" width="350" height="44" rx="10" fill="#eaf0ff" stroke="#c7d8ff"/>
             <text x="548" y="109" fill="#2448b8">布谷快跑（2K 横向）</text>
-            <text x="866" y="109" text-anchor="end" font-size="11" font-weight="500" fill="#5b74b5">fold: 2 · horizontal</text>
+            <text x="866" y="109" text-anchor="end" font-size="10.5" font-weight="500" fill="#5b74b5">2键 · 横向双轨 · 两组多键映射</text>
 
             <rect x="532" y="134" width="350" height="44" rx="10" fill="#fff1e0" stroke="#f6d8b5"/>
             <text x="548" y="161" fill="#a85a05">布谷接盘</text>
-            <text x="866" y="161" text-anchor="end" font-size="11" font-weight="500" fill="#b58043">play: brick</text>
+            <text x="866" y="161" text-anchor="end" font-size="10.5" font-weight="500" fill="#b58043">无轨玩法 · x 坐标编辑 · 横向移动</text>
 
             <rect x="532" y="186" width="350" height="44" rx="10" fill="#f1ebff" stroke="#dccffb"/>
             <text x="548" y="213" fill="#5b32c7">布谷传说</text>
-            <text x="866" y="213" text-anchor="end" font-size="10.5" font-weight="500" fill="#8a76b8">fold: 3 · stage · 单声部不重叠</text>
+            <text x="866" y="213" text-anchor="end" font-size="10.5" font-weight="500" fill="#8a76b8">三向轨道 · 弹幕战斗</text>
 
             <rect x="532" y="238" width="350" height="44" rx="10" fill="#e2f8f4" stroke="#bfe8e1"/>
             <text x="548" y="265" fill="#0b7a6f">布谷御环</text>
-            <text x="866" y="265" text-anchor="end" font-size="10.5" font-weight="500" fill="#4f9e94">fold: 4 · defense · 单声部不重叠</text>
+            <text x="866" y="265" text-anchor="end" font-size="10.5" font-weight="500" fill="#4f9e94">全方向弹幕 · 鼠标操作 · 圆形轨道</text>
           </g>
           <text x="450" y="300" text-anchor="middle" font-size="11.5" fill="#75819a" font-family="inherit">任意玩法 / 折叠谱均可「还原普通谱」：清除玩法字段与 x / 显示轨 / 合并组，保留原始音级、节奏与时值，可撤销重做</text>
         </svg>
@@ -540,7 +549,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 BuguBox · v0.9.1</span>
+      <span>© 2027 BuguBox · v0.9.1</span>
       <span>非官方粉丝工具，与任何游戏开发商、运营方无关</span>
     </div>
   </div>

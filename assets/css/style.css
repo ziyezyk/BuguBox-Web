@@ -127,6 +127,67 @@ code {
 }
 .nav-links a:hover { background: var(--brand-soft); color: var(--brand-ink); }
 .nav-links a.is-active { background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; }
+
+/* 导航「作者链接」下拉 */
+.nav-dropdown { position: relative; }
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-dropdown-toggle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0.55;
+  transition: transform 0.15s ease;
+}
+.nav-dropdown:hover .nav-dropdown-toggle,
+.nav-dropdown.is-open .nav-dropdown-toggle { background: var(--brand-soft); color: var(--brand-ink); }
+.nav-dropdown:hover .nav-dropdown-toggle::after,
+.nav-dropdown.is-open .nav-dropdown-toggle::after { transform: translateY(1px) rotate(-135deg); }
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(20, 26, 43, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 60;
+}
+.nav-dropdown-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-links .nav-dropdown-menu a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.nav-links .nav-dropdown-menu a:hover { background: var(--brand-soft); color: var(--brand-ink); }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
 .nav-toggle {
   display: none;
@@ -186,6 +247,10 @@ code {
 .btn-ghost:hover { border-color: #c9d4ea; color: var(--ink); transform: translateY(-1px); }
 .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: 9px; }
 .btn-lg { height: 50px; padding: 0 26px; font-size: 16px; border-radius: 13px; }
+.btn-logo { height: 26px; width: auto; }
+.btn-pan { gap: 7px; height: 50px; padding: 0 22px; }
+.btn-pan .btn-logo { height: 34px; width: auto; }
+.btn-pan-sub { font-size: 15px; font-weight: 600; line-height: 1; color: var(--ink); white-space: nowrap; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -716,7 +781,7 @@ code {
 @keyframes fall-a { 0% { transform: translateY(-34px); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(196px); opacity: 0.9; } }
 @keyframes fall-b { 0% { transform: translateY(-40px); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(190px); opacity: 0.9; } }
 @keyframes fall-c { 0% { transform: translateY(-24px); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(200px); opacity: 0.9; } }
-@keyframes hero-fall { 0% { transform: translateY(-36px); opacity: 0; } 10% { opacity: 1; } 86% { opacity: 1; } 100% { transform: translateY(var(--fall, 240px)); opacity: 0; } }
+@keyframes hero-fall { 0% { transform: translateY(var(--start, -36px)); opacity: 0; } 8% { opacity: 1; } 78% { opacity: 1; } 92% { opacity: 0; } 100% { transform: translateY(var(--fall, 240px)); opacity: 0; } }
 @keyframes pulse-ring { 0%, 100% { opacity: 0.25; transform: scale(0.92); } 50% { opacity: 0.7; transform: scale(1.06); } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes slide-right { 0% { transform: translateX(0); } 100% { transform: translateX(26px); } }
