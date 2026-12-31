@@ -2,6 +2,10 @@
 
 纯静态宣传网页：不需要构建、不依赖外部资源，直接双击 `index.html` 即可预览，也可整体部署到 GitHub Pages 或任意静态托管。
 
+## 在线预览
+
+- 官网：<https://bugubox.ziyezyk.uk>
+
 ## 页面
 
 | 文件 | 内容 |
